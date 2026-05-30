@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glosario IA — Leonardo Martínez</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e0e;
+      --bg2: #161616;
+      --bg3: #1e1e1e;
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(255,255,255,0.18);
+      --text: #f0ede8;
+      --muted: #888780;
+      --accent: #c8f04a;
+      --accent-dim: rgba(200,240,74,0.12);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 80px 40px 60px;
+      max-width: 860px;
+      margin: 0 auto;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .hero-label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* AUTHOR CARD */
+    .author-bar {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 0.5px solid var(--border);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .author-info { display: flex; align-items: center; gap: 14px; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--accent-dim);
+      border: 1px solid rgba(200,240,74,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 16px; font-weight: 700; color: var(--accent);
+      flex-shrink: 0;
+    }
+    .author-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--text); }
+    .author-role { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--muted);
+      text-decoration: none;
+      border: 0.5px solid var(--border);
+      padding: 8px 16px; border-radius: 100px;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+    .contact-link svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* STATS */
+    .stats {
+      max-width: 860px; margin: 0 auto;
+      padding: 24px 40px;
+      display: flex; gap: 32px;
+      border-bottom: 0.5px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .stat { }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* SECTION LABELS */
+    .section-header {
+      max-width: 860px; margin: 0 auto;
+      padding: 32px 40px 12px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-title {
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); font-weight: 400;
+    }
+    .section-line { flex: 1; height: 0.5px; background: var(--border); }
+
+    /* GRID */
+    .grid {
+      max-width: 860px; margin: 0 auto;
+      padding: 0 40px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 10px;
+    }
+
+    /* TERM CARD */
+    .card {
+      background: var(--bg2);
+      border: 0.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex; gap: 14px;
+      transition: border-color 0.2s, background 0.2s;
+      cursor: default;
+      animation: fadeUp 0.5s ease both;
+    }
+    .card:hover { border-color: var(--border-hover); background: var(--bg3); }
+    @keyframes fadeUp { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform:none; } }
+
+    .card-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px; font-weight: 700;
+      color: #333; min-width: 24px; padding-top: 3px;
+    }
+    .card-body { flex: 1; }
+    .tag {
+      display: inline-block; font-size: 10px; padding: 2px 9px;
+      border-radius: 100px; margin-bottom: 7px; font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+    .t-agente    { background: rgba(200,240,74,0.12); color: var(--accent); border: 0.5px solid rgba(200,240,74,0.2); }
+    .t-plataforma{ background: rgba(59,139,212,0.12); color: #7bb8f0; border: 0.5px solid rgba(59,139,212,0.2); }
+    .t-herramienta{background: rgba(29,158,117,0.12); color: #4ecba0; border: 0.5px solid rgba(29,158,117,0.2); }
+    .t-concepto  { background: rgba(239,159,39,0.12); color: #f5c063; border: 0.5px solid rgba(239,159,39,0.2); }
+    .t-seguridad { background: rgba(226,75,74,0.12);  color: #f08080; border: 0.5px solid rgba(226,75,74,0.2); }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px; font-weight: 700;
+      color: var(--text); margin-bottom: 5px;
+    }
+    .card-def { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+    /* FOOTER */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 32px 40px;
+      max-width: 860px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-name { font-family: 'Syne', sans-serif; font-size: 13px; color: var(--muted); }
+    .footer-copy { font-size: 12px; color: #444; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 24px 40px; }
+      .author-bar, .stats, .section-header, .grid, footer { padding-left: 24px; padding-right: 24px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <p class="hero-label">Proyecto de aprendizaje · 2026</p>
+    <h1>Glosario <span>IA</span><br>& Agentes</h1>
+    <p class="hero-sub">14 términos esenciales sobre inteligencia artificial, agentes autónomos, herramientas y plataformas de desarrollo.</p>
+  </div>
+
+  <div class="author-bar">
+    <div class="author-info">
+      <div class="author-avatar">LM</div>
+      <div>
+        <p class="author-name">Leonardo Francisco Martínez Fernández</p>
+        <p class="author-role">Aprendiz de IA & Agentes Autónomos</p>
+      </div>
+    </div>
+    <a class="contact-link" href="mailto:leopaco21@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/>
+      </svg>
+      leopaco21@gmail.com
+    </a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><p class="stat-num">14</p><p class="stat-label">Términos definidos</p></div>
+    <div class="stat"><p class="stat-num">3</p><p class="stat-label">Categorías</p></div>
+    <div class="stat"><p class="stat-num">1</p><p class="stat-label">Sesión de aprendizaje</p></div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-title">Agentes</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="animation-delay:0.05s">
+      <span class="card-num">01</span>
+      <div class="card-body">
+        <span class="tag t-agente">agente</span>
+        <p class="card-title">¿Qué es un agente?</p>
+        <p class="card-def">Un agente percibe su entorno, decide y ejecuta acciones autónomamente.</p>
+      </div>
+    </div>
+    <div class="card" style="animation-delay:0.1s">
+      <span class="card-num">02</span>
+      <div class="card-body">
+        <span class="tag t-agente">multiagente</span>
+        <p class="card-title">¿Qué es un multiagente?</p>
+        <p class="card-def">Varios agentes autónomos colaboran, se comunican y resuelven problemas juntos.</p>
+      </div>
+    </div>
+    <div class="card" style="animation-delay:0.15s">
+      <span class="card-num">03</span>
+      <div class="card-body">
+        <span class="tag t-agente">multiagente</span>
+        <p class="card-title">¿Para qué sirve un multiagente?</p>
+        <p class="card-def">Sirve para dividir tareas complejas entre agentes especializados que colaboran.</p>
+      </div>
+    </div>
+    <div class="card" style="animation-delay:0.2s">
+      <span class="card-num">04</span>
+      <div class="card-body">
+        <span class="tag t-agente">agente</span>
+        <p class="card-title">¿Qué es DROID?</p>
+        <p class="card-def">Agente inteligente diseñado para ejecutar tareas automáticamente y asistir usuarios.</p>
+      </div>
+    </div>
+    <div class="card" style="animation-delay:0.25s">
+      <span class="card-num">05</span>
+      <div class="card-body">
+        <span class="tag t-agente">agente</span>
+        <p class="card-title">¿Qué es un sistema predictivo de agentes?</p>
+        <p class="card-def">Sistema donde agentes anticipan eventos futuros para tomar decisiones proactivas.</p>
+      </div>
+    </div>
+    <div class="card" style="animation-delay:0.3s">
+      <span class="card-num">06</span>
+      <div class="card-body">
+        <span class="tag t-agente">agente</span>
+        <p class="card-title">¿Qué es un skill?</p>
+        <p class="card-def">Capacidad o habilidad específica que un agente puede ejecutar autónomamente.</p>
+      </div>
+    </div>
+    <div class="card" style="animation-delay:0.35s">
+      <span class="card-num">07</span>
+      <div class="card-body">
+        <span class="tag t-concepto">capacitación</span>
+        <p class="card-title">¿Para qué sirve capacitar con un agente?</p>
+        <p class="card-def">Sirve para personalizar, escalar y automatizar entrenamientos de forma eficiente.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-title">Herramientas & Plataformas</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="animation-delay:0.1s">
+      <span class="card-num">08</span>
+      <div class="card-body">
+        <span class="tag t-plataforma">plataforma</span>
+        <p class="card-title">¿Qué es GitHub?</p>
+        <p class="card-def">Plataforma en la nube para alojar y colaborar en repositorios de código.</p>
+      </div>
+    </div>
+    <div class="card" style="animation-delay:0.15s">
+      <span class="card-num">09</span>
+      <div class="card-body">
+        <span class="tag t-plataforma">plataforma</span>
+        <p class="card-title">¿Cómo funciona GitHub?</p>
+        <p class="card-def">Git rastrea cambios, permitiendo guardar versiones y colaborar entre desarrolladores.</p>
+      </div>
+    </div>
+    <div class="card" style="animation-delay:0.2s">
+      <span class="card-num">10</span>
+      <div class="card-body">
+        <span class="tag t-herramienta">herramienta</span>
+        <p class="card-title">¿Para qué sirve crear un repositorio?</p>
+        <p class="card-def">Sirve para almacenar, versionar y colaborar en proyectos de código.</p>
+      </div>
+    </div>
+    <div class="card" style="animation-delay:0.25s">
+      <span class="card-num">11</span>
+      <div class="card-body">
+        <span class="tag t-plataforma">plataforma</span>
+        <p class="card-title">¿Qué es Open Cloud?</p>
+        <p class="card-def">Plataforma abierta para almacenar, procesar y gestionar datos en la nube.</p>
+      </div>
+    </div>
+    <div class="card" style="animation-delay:0.3s">
+      <span class="card-num">12</span>
+      <div class="card-body">
+        <span class="tag t-herramienta">herramienta</span>
+        <p class="card-title">¿Qué es una sesión de uso en Ollama?</p>
+        <p class="card-def">Sesión donde ejecutas y conversas con modelos de IA localmente.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-title">Seguridad & Comparaciones</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="animation-delay:0.1s">
+      <span class="card-num">13</span>
+      <div class="card-body">
+        <span class="tag t-seguridad">seguridad</span>
+        <p class="card-title">¿Qué es un fake bot?</p>
+        <p class="card-def">Un bot falso que simula ser humano para engañar usuarios.</p>
+      </div>
+    </div>
+    <div class="card" style="animation-delay:0.15s">
+      <span class="card-num">14</span>
+      <div class="card-body">
+        <span class="tag t-concepto">comparación</span>
+        <p class="card-title">¿Diferencia entre Claude y DROID?</p>
+        <p class="card-def">Claude es un modelo lingüístico; DROID facilita crear agentes autónomos.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p class="footer-name">Leonardo Francisco Martínez Fernández · <a href="mailto:leopaco21@gmail.com" style="color:var(--muted);text-decoration:none;">leopaco21@gmail.com</a></p>
+    <p class="footer-copy">Glosario IA & Agentes · 2026</p>
+  </footer>
+
+</body>
+</html>
